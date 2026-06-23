@@ -1,4 +1,5 @@
-using Java.Lang;
+using CameraRecorderAndroidApp.Services;
+
 
 namespace CameraRecorderAndroidApp.Activities;
 
@@ -14,7 +15,7 @@ public class LogsActivity : Activity
         SetContentView(Resource.Layout.activity_logs);
 
         var lv = FindViewById<ListView>(Resource.Id.lvLogFiles)!;
-        _dir = Path.Combine(Android.App.Application.Context.FilesDir!.AbsolutePath, "logs");
+        _dir = ServiceCollectionConfigurator.Instance.GetKeyedService(typeof(string), "LogsDirectory") as string;
 
         if (Directory.Exists(_dir))
             _files = Directory.GetFiles(_dir, "*.txt").OrderByDescending(f => f).ToArray();

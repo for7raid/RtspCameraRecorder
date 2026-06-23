@@ -18,7 +18,7 @@ namespace CameraRecorderAndroidApp.Services
 
         static ServiceCollectionConfigurator()
         {
-            string logsDir = Path.Combine(Android.App.Application.Context.CacheDir!.AbsolutePath, "logs");
+            string logsDir = @"/storage/emulated/0/Android/data/ru.for7raid.CCTVRecorder/files/logs";// Path.Combine(Android.App.Application.Context.CacheDir!.AbsolutePath, "logs");
             Directory.CreateDirectory(logsDir);
 
             var services = new ServiceCollection();
