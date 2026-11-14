@@ -33,7 +33,7 @@ namespace CameraRecorderAndroidApp.Activities
 
             _logger = serviceProvider.GetRequiredService<ILogger<MainActivity>>();
             _webServer = serviceProvider.GetRequiredService<LogWebServer>();
-            _ = serviceProvider.GetService<AlarmWebServer>();
+            //_ = serviceProvider.GetService<AlarmWebServer>();
 
 
             _rtspMotionDetector.DetectionLog += (log) =>

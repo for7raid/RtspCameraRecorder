@@ -57,7 +57,10 @@ public class LogWebServer
                 var ctx = await _listener.GetContextAsync();
                 _ = Task.Run(async () => await HandleRequest(ctx));
             }
-            catch (HttpListenerException) { break; }
+            catch (HttpListenerException e)
+            {
+                _logger.LogError(e, "ListenLoop error");
+            }
         }
     }
 

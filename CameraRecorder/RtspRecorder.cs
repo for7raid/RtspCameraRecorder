@@ -152,6 +152,12 @@ public class RtspRecorder
                     {
                         lastDuration = current;
                         RecordingDurationChanged?.Invoke(current);
+
+                        if (current.TotalMinutes > 2)
+                        {
+                            var frames = _bufferVideoStorage.Dump();
+                            _framesDumper.ProcessFrames(frames.videoFrames, frames.audioFrames);
+                        }
                     }
                 }
 

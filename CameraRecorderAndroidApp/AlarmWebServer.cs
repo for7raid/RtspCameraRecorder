@@ -67,7 +67,7 @@ public class AlarmWebServer
                     }
                     else if (payload.Status == 0)
                     {
-                        _logger.LogInformation("Ent motion on camera");
+                        _logger.LogInformation("End motion on camera");
                     }
                 }
 

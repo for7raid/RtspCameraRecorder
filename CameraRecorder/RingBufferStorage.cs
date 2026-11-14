@@ -128,4 +128,30 @@ public class RingBufferStorage
             return (videoFramesToSave, audioFramesToSave);
         }
     }
+
+    public (List<VideoFrame> videoFrames, List<AudioFrame> audioFrames) Dump()
+    {
+        List<VideoFrame> videoFramesToSave;
+        List<AudioFrame> audioFramesToSave;
+
+        lock (_lockObj)
+        {
+            videoFramesToSave = _videoBuffer.ToList();
+            audioFramesToSave = _audioBuffer.ToList();
+
+
+
+            if (videoFramesToSave.Count > 0)
+            {
+                var firstFrame = videoFramesToSave.FirstOrDefault();
+                var lastFrame = videoFramesToSave.LastOrDefault();
+                _logger.LogInformation($"Dump video recording {DateTime.Now:yyyy-MM-dd HH:mm:ss}, {firstFrame?.Timestamp:yyyy-MM-dd HH:mm:ss}-{lastFrame?.Timestamp:yyyy-MM-dd HH:mm:ss}, duration {lastFrame?.Timestamp - firstFrame?.Timestamp}, frames count {videoFramesToSave.Count}");
+            }
+
+            _videoBuffer.Clear();
+            _audioBuffer.Clear();
+
+            return (videoFramesToSave, audioFramesToSave);
+        }
+    }
 }
