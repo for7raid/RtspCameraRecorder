@@ -121,7 +121,7 @@ public sealed class AndroidLocalFileSink : IStorageSink
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Операции над файлами недоступы.");
+            _logger.LogWarning(ex, "Операции над файлами недоступны.");
             await SaveAsync(fileName, File.ReadAllBytes(tmpDataFilePath));
             return (tmpDataFilePath, false);
         }

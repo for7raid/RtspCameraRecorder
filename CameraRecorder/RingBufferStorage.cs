@@ -42,7 +42,7 @@ public class RingBufferStorage
         _videoBuffer.Enqueue(frame);
 
 
-        lock (_lockObj)
+        //lock (_lockObj)
         {
             // Обновляем суммарную длительность буфера
             if (_videoBuffer.TryPeek(out var oldestFrame))
@@ -131,15 +131,26 @@ public class RingBufferStorage
 
     public (List<VideoFrame> videoFrames, List<AudioFrame> audioFrames) Dump()
     {
-        List<VideoFrame> videoFramesToSave;
-        List<AudioFrame> audioFramesToSave;
+        List<VideoFrame> videoFramesToSave = new();
+        List<AudioFrame> audioFramesToSave = new();
 
-        lock (_lockObj)
+        //lock (_lockObj)
         {
-            videoFramesToSave = _videoBuffer.ToList();
-            audioFramesToSave = _audioBuffer.ToList();
 
+            var lastVPS = _videoBuffer.Last(f => f.UnitType == NalUnitType.H265_VPS);
+            if (lastVPS != null)
+            {
+                while (_videoBuffer.TryPeek(out var p) && p != lastVPS && _videoBuffer.TryDequeue(out var frame))
+                {
+                    videoFramesToSave.Add(frame);
+                }
 
+                while (_audioBuffer.TryDequeue(out var aFrame) && aFrame.Timestamp < lastVPS.Timestamp)
+                {
+                    audioFramesToSave.Add(aFrame);
+                }
+
+            }
 
             if (videoFramesToSave.Count > 0)
             {
@@ -148,8 +159,7 @@ public class RingBufferStorage
                 _logger.LogInformation($"Dump video recording {DateTime.Now:yyyy-MM-dd HH:mm:ss}, {firstFrame?.Timestamp:yyyy-MM-dd HH:mm:ss}-{lastFrame?.Timestamp:yyyy-MM-dd HH:mm:ss}, duration {lastFrame?.Timestamp - firstFrame?.Timestamp}, frames count {videoFramesToSave.Count}");
             }
 
-            _videoBuffer.Clear();
-            _audioBuffer.Clear();
+
 
             return (videoFramesToSave, audioFramesToSave);
         }

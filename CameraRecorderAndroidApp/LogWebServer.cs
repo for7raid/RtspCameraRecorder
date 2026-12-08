@@ -231,7 +231,7 @@ public class LogWebServer
         var files = Directory.GetFiles(_recDir, "*.*")
             .Where(f => Path.GetExtension(f).ToLowerInvariant() is ".mp4" or ".wav")
             .Select(f => new FileInfo(f))
-            .OrderByDescending(f => f.CreationTime)
+            .OrderByDescending(f => f.Name)
             .Select(f => LoadTemplate(Resource.Raw.rec_row_template)
                 .Replace("{{URL}}", Uri.EscapeDataString(f.Name))
                 .Replace("{{NAME}}", f.Name)
@@ -329,7 +329,7 @@ public class LogWebServer
             .Where(f => Path.GetExtension(f).ToLowerInvariant() is ".mp4" or ".wav")
             .Select(f => new FileInfo(f))
             .Where(f => f.CreationTime >= cutoff)
-            .OrderBy(f => f.CreationTime)  // старые первыми
+            .OrderBy(f => f.Name)  // старые первыми
             .ToArray();
 
         var baseUrl = $"http://{ctx.Request.Url!.Host}:{ctx.Request.Url.Port}/rec/";
